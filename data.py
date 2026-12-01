@@ -50,7 +50,13 @@ plt.show()
 
 #scatter plot of year vs selling price
 plt.figure(figsize=(8, 5))
-plt.scatter(cars["Year"], cars["Price"])
+plt.scatter(cars["Year"], cars["Price"], alpha=0.5, label="Cars")
+#Add the simple linear regression line (least squares fit)
+year_data = cars[["Year", "Price"]].dropna()
+slope, intercept = np.polyfit(year_data["Year"], year_data["Price"], 1)
+year_range = np.linspace(year_data["Year"].min(), year_data["Year"].max(), 100)
+plt.plot(year_range, intercept + slope * year_range, color="red", linewidth=2, label="Regression line")
+plt.legend()
 plt.title("Car Year vs Selling Price")
 plt.xlabel("Year")
 plt.ylabel("Price")
@@ -116,6 +122,33 @@ print(final_model.pvalues)
 #Display F-statistic and R-squared
 print("F-Statistic:", final_model.fvalue)
 print("R-Squared:", final_model.rsquared)
+
+#Actual vs predicted price (points close to the red line = good fit)
+fitted_values = final_model.fittedvalues
+residuals = final_model.resid
+
+plt.figure(figsize=(8, 5))
+plt.scatter(fitted_values, regression_data["Price"], alpha=0.5)
+line_limits = [regression_data["Price"].min(), regression_data["Price"].max()]
+plt.plot(line_limits, line_limits, color="red", linewidth=2)
+plt.title("Actual vs Predicted Price")
+plt.xlabel("Predicted Price")
+plt.ylabel("Actual Price")
+plt.show()
+
+#Residuals vs fitted values (should be a random cloud around 0)
+plt.figure(figsize=(8, 5))
+plt.scatter(fitted_values, residuals, alpha=0.5)
+plt.axhline(0, color="red", linewidth=2)
+plt.title("Residuals vs Fitted Values")
+plt.xlabel("Fitted Price")
+plt.ylabel("Residual")
+plt.show()
+
+#Normal Q-Q plot of residuals (points should follow the line)
+sm.qqplot(residuals, line="s")
+plt.title("Normal Q-Q Plot of Residuals")
+plt.show()
 
 #ANOVA table
 print("ANOVA Table:")
