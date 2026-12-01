@@ -39,6 +39,9 @@ cars["Max Power"] = pd.to_numeric(cars["Max Power"].astype(str).str.extract(r"(\
 cars["Year"] = pd.to_numeric(cars["Year"], errors="coerce")
 cars["Kilometer"] = pd.to_numeric(cars["Kilometer"], errors="coerce")
 cars["Seating Capacity"] = pd.to_numeric(cars["Seating Capacity"], errors="coerce")
+cars["Fuel Tank Capacity"] = pd.to_numeric(cars["Fuel Tank Capacity"], errors="coerce")
+
+
 
 #histogram of Price
 plt.figure(figsize=(8, 5))
@@ -74,18 +77,18 @@ print("Filtered dataset statistics:")
 print(filtered_cars.describe())
 
 #Prepare data for regression
-regression_data = filtered_cars[["Price", "Year", "Kilometer", "Engine", "Max Power", "Seating Capacity"]].dropna()
+regression_data = filtered_cars[["Price", "Year", "Kilometer", "Engine", "Max Power", "Seating Capacity", "Fuel Tank Capacity"]].dropna()
 
 print("Regression dataset size:", regression_data.shape)
 
 #Initial multiple linear regression model
-initial_model = smf.ols("Price ~ Year + Kilometer + Engine + Q('Max Power') + Q('Seating Capacity')", data=regression_data).fit()
+initial_model = smf.ols("Price ~ Year + Kilometer + Engine + Q('Max Power') + Q('Seating Capacity') + Q('Fuel Tank Capacity')", data=regression_data).fit()
 
 print("Initial Regression Model:")
 print(initial_model.summary())
 
 #Select variables for the final regression model
-predictors = ["Year", "Kilometer", "Engine", "Q('Max Power')", "Q('Seating Capacity')"]
+predictors = ["Year", "Kilometer", "Engine", "Q('Max Power')", "Q('Seating Capacity')", "Q('Fuel Tank Capacity')"]
 model = initial_model
 
 #Remove variables with p-values above 0.05 until at least two predictors remain
