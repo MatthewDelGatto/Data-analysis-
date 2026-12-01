@@ -25,16 +25,13 @@ print(cars.describe())
 #Remove Duplicate Rows
 cars = cars.drop_duplicates()
 
-#histogram of selling price
-
+#histogram of Price
 plt.figure(figsize=(8, 5))
+plt.hist(cars["Price"] / 1000000, bins=20, edgecolor="black")
 
-plt.hist(cars["Price"], bins=30, edgecolor="black")
-
-plt.title("Distribution of Car Selling Prices")
-plt.xlabel("Selling Price")
-plt.ylabel("Frequency")
-
+plt.title("Distribution of Car Prices")
+plt.xlabel("Price (Millions)")
+plt.ylabel("Number of Cars")
 plt.show()
 
 #scatter plot of year vs selling price
