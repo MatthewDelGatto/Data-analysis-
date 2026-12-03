@@ -2,7 +2,6 @@ import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 import statsmodels.formula.api as smf
-from scipy import stats
 
 #Read and inspect the data
 cars = pd.read_excel("Car Details.xlsx")
@@ -66,8 +65,6 @@ plt.show()
 correlation = cars.corr(numeric_only=True)
 print("Correlation with Price:")
 print(correlation["Price"].sort_values(ascending=False))
-r, r_p = stats.pearsonr(cars["Year"], cars["Price"])
-print("Pearson r (Year, Price):", r, "p-value:", r_p)
 
 #Filtered subset: cars from 2015 or later
 filtered_cars = cars[cars["Year"] >= 2015].copy()
